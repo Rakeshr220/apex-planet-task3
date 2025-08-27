@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joke Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+    button { margin: 10px; padding: 10px 15px; border: none; border-radius: 5px; background: green; color: white; cursor: pointer; }
+    button:hover { background: darkgreen; }
+    #joke { font-size: 18px; margin-top: 20px; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>Random Joke Generator</h1>
+  <button id="joke-btn">Get A Joke</button>
+  <p id="joke"></p>
+
+  <script>
+    const jokeBtn = document.getElementById("joke-btn");
+    const jokeEl = document.getElementById("joke");
+
+    jokeBtn.addEventListener("click", async () => {
+      let res = await fetch("https://official-joke-api.appspot.com/random_joke");
+      let data = await res.json();
+      jokeEl.textContent = `${data.setup} - ${data.punchline}`;
+    });
+  </script>
+</body>
+</html>

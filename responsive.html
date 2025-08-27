@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Design  View</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+    .card {
+      background: lightblue;
+      margin: 10px;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    /* Responsive Breakpoints */
+    @media (max-width: 600px) {
+      body { background: lightcoral; }
+      .card { font-size: 14px; }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+      body { background: lightgreen; }
+      .card { font-size: 18px; }
+    }
+    @media (min-width: 901px) {
+      body { background: lightblue; }
+      .card { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Responsive Design Page</h1></header>
+  <main>
+    <section class="card">Mobile View</section>
+    <section class="card">Tablet View</section>
+    <section class="card">Desktop View</section>
+  </main>
+</body>
+</html>
